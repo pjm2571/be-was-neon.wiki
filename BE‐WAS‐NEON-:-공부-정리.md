@@ -110,4 +110,57 @@ HTTP 버전 : HTTP/1.1
 ```
 - 위와 같은 3-way hand shake로 연결이 생성된다.
 
+## Port 번호
+- Port번호란, “프로세스”를 구분짓기 위한 16비트 크기의 할당
+- 0 ~ 2^16 까지의 번호가 할당된다.
 
+### 1) Well-Know Port 번호
+- 0 ~ 1023 번까지의 포트 번호로 역할이 이미 정해져 있다.
+
+### 2) Registered Port 번호
+- 1024번부터 49151까지의 번호
+
+### 3) Private Port 번호
+- 49152 ~ 65535까지의 번호
+> 이 번호 사이의 값들로 client 소켓의 포트 번호가 생성되어 serverSocket과 통신을 이루어 동작한다.
+
+
+
+# 미션 학습 계획 [Day - 4]
+
+## 객체 분리를 하자
+- Request, Response, RequestHandler, ResponseHandler .. 등으로 객체를 나누어보자
+
+### Request 객체
+- Request 요청은 RequestHeader, RequestBody 로 이루어져 있다.
+
+- Get 요청은 RequestBody가 없다.
+- Post 요청은 RequestBody가 있다.
+
+> 일단은 RequestHeader만 가져와서 객체로 생성
+
+### Response 객체
+- Response는 ResponseHeader, ResponseBody 로 이루어져 있다.
+- 200 Response : responseBody에 html이나 값들을 가져와야 한다.
+- 302 Response : responseBody가 필요없다. -> null
+
+### Create 객체
+- Request의 Method를 분석해서 ```/create```요청이라면, CreateHandler로 유저를 생성하자
+
+## Port, Source에 대한 외부 주입!
+- 기존 코드에서는 값을 하드코딩 해주는 식으로 구현을 했다.
+```
+private final static int port = 8080;
+...
+private final static String STATIC = "/src/....";
+```
+- 위와 같은 상수 값들을 내부적으로 처리하지 않고, 외부로 관리하는 방법에 대해 고민!
+
+### config.properties & config.yaml
+- config.properties 파일로 관리를 해줄 수도, config.yaml 파일로 관리를 해줄 수도 있다.
+- 이번 프로젝트에서는 yaml 파일을 통해 static 경로와 port 번호를 가져올 수 있도록 구현해본다.
+
+
+```
+
+```
